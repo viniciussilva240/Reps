@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fale Conosco</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --pink: #bf0166;
@@ -24,35 +33,7 @@
       min-height: 100vh;
     }
 
-    /* ── HEADER ── */
-    header {
-      background: var(--pink);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: var(--white);
-      letter-spacing: 0.02em;
-    }
-    nav a {
-      color: rgba(255,255,255,0.85);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-left: 2rem;
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--white); }
-
-    /* ── HERO ── */
+    /* HERO */
     .hero {
       background: var(--pink);
       padding: 80px 2rem 100px;
@@ -60,15 +41,18 @@
       position: relative;
       overflow: hidden;
     }
+
     .hero::after {
       content: '';
       position: absolute;
       bottom: -2px;
-      left: 0; right: 0;
+      left: 0;
+      right: 0;
       height: 60px;
       background: var(--white);
       clip-path: ellipse(60% 100% at 50% 100%);
     }
+
     .hero-label {
       display: inline-block;
       font-size: 0.75rem;
@@ -78,6 +62,7 @@
       color: rgba(255,255,255,0.7);
       margin-bottom: 1rem;
     }
+
     .hero h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.4rem, 6vw, 4rem);
@@ -86,6 +71,7 @@
       max-width: 640px;
       margin: 0 auto 1rem;
     }
+
     .hero p {
       color: rgba(255,255,255,0.8);
       font-size: 1.05rem;
@@ -94,26 +80,30 @@
       line-height: 1.7;
     }
 
-    /* ── CARDS SECTION ── */
+    /* SECTION */
     .section {
       padding: 80px 2rem 100px;
-      max-width: 1200px;
+      max-width: 900px;
       margin: 0 auto;
     }
+
     .section-header {
       text-align: center;
       margin-bottom: 56px;
     }
+
     .section-header h2 {
       font-family: 'Playfair Display', serif;
       font-size: 2rem;
       color: var(--dark);
       margin-bottom: 0.5rem;
     }
+
     .section-header p {
       color: var(--gray);
       font-size: 0.95rem;
     }
+
     .accent-line {
       width: 48px;
       height: 3px;
@@ -122,7 +112,7 @@
       border-radius: 2px;
     }
 
-    /* ── GRID ── */
+    /* GRID */
     .cards-grid {
       display: flex;
       flex-wrap: wrap;
@@ -130,35 +120,45 @@
       justify-content: center;
     }
 
-    /* ── CARD ── */
+    /* CARD */
     .card {
       background: var(--white);
       border: 1.5px solid #f0e0ea;
       border-radius: 20px;
-      width: 220px;
+      width: 280px;
       padding: 36px 24px 28px;
       text-align: center;
       box-shadow: 0 4px 24px rgba(191,1,102,0.06);
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        border-color 0.25s;
       position: relative;
       overflow: hidden;
     }
+
     .card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 4px;
       background: var(--pink);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.3s ease;
     }
+
     .card:hover {
       transform: translateY(-6px);
       box-shadow: 0 12px 40px rgba(191,1,102,0.14);
       border-color: var(--pink-mid);
     }
-    .card:hover::before { transform: scaleX(1); }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
 
     .card-avatar {
       width: 90px;
@@ -171,7 +171,10 @@
       background: var(--pink-light);
       transition: border-color 0.25s;
     }
-    .card:hover .card-avatar { border-color: var(--pink-mid); }
+
+    .card:hover .card-avatar {
+      border-color: var(--pink-mid);
+    }
 
     .card-name {
       font-weight: 600;
@@ -179,6 +182,7 @@
       color: var(--dark);
       margin-bottom: 4px;
     }
+
     .card-role {
       font-size: 0.78rem;
       color: var(--pink);
@@ -188,7 +192,10 @@
       margin-bottom: 20px;
     }
 
-    .card-contacts { list-style: none; }
+    .card-contacts {
+      list-style: none;
+    }
+
     .card-contacts li {
       display: flex;
       align-items: center;
@@ -198,14 +205,17 @@
       margin-bottom: 10px;
       text-align: left;
     }
-    .card-contacts li:last-child { margin-bottom: 0; }
+
     .card-contacts a {
       color: var(--gray);
       text-decoration: none;
       transition: color 0.2s;
       word-break: break-all;
     }
-    .card-contacts a:hover { color: var(--pink); }
+
+    .card-contacts a:hover {
+      color: var(--pink);
+    }
 
     .icon {
       width: 28px;
@@ -217,7 +227,12 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .icon svg { width: 14px; height: 14px; fill: var(--pink); }
+
+    .icon svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--pink);
+    }
 
     .btn-contact {
       display: inline-block;
@@ -232,9 +247,13 @@
       letter-spacing: 0.04em;
       transition: background 0.2s, transform 0.15s;
     }
-    .btn-contact:hover { background: #9e0055; transform: scale(1.04); }
 
-    /* ── FOOTER ── */
+    .btn-contact:hover {
+      background: #9e0055;
+      transform: scale(1.04);
+    }
+
+    /* FOOTER */
     footer {
       background: var(--dark);
       color: rgba(255,255,255,0.5);
@@ -242,108 +261,144 @@
       font-size: 0.8rem;
       padding: 28px 2rem;
     }
-    footer span { color: var(--pink); }
 
+    footer span {
+      color: var(--pink);
+    }
+
+    /* MOBILE */
     @media (max-width: 600px) {
-      .cards-grid { flex-direction: column; align-items: center; }
-      .card { width: 100%; max-width: 320px; }
-      nav { display: none; }
+      .cards-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 320px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<section class="hero">
-  <span class="hero-label">Nossa Equipe</span>
-  <h1>Fale com quem pode ajudar</h1>
-  <p>Cada membro da nossa equipe é especialista em sua área. Escolha o contato certo e receba atenção personalizada.</p>
-</section>
+  <section class="hero">
+    <span class="hero-label">Nossa Equipe</span>
 
-<main class="section">
-  <div class="section-header">
-    <h2>Nossos Especialistas</h2>
-    <p>Disponíveis de segunda a sexta, das 9h às 18h</p>
-    <div class="accent-line"></div>
-  </div>
+    <h1>Fale com quem pode ajudar</h1>
 
-  <div class="cards-grid">
+    <p>
+      Cada membro da nossa equipe é especialista em sua área.
+      Escolha o contato certo e receba atenção personalizada.
+    </p>
+  </section>
 
-    <!-- Card 1 -->
-    <article class="card">
-      <img class="card-avatar" src="Vinicius.jpeg" alt="Vinicius" />
-      <p class="card-name">Vinicius</p>
-      <p class="card-role">Front End Developer</p>
-      <ul class="card-contacts">
-        <li>
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-          <a href="vinicius.costa@estudante.ifro.edu.br">vinicius.costa@estudante.ifro.edu.br</a>
-        </li>
-      </ul>
-      <a class="btn-contact" href="mailto:vinicius.costa@estudante.ifro.edu.br">Enviar mensagem</a>
-    </article>
+  <main class="section">
 
-    <!-- Card 2 -->
-    <article class="card">
-      <img class="card-avatar" src="Felipe.jpg" alt="Felipe" />
-      <p class="card-name">Felipe</p>
-      <p class="card-role">Web Designer</p>
-      <ul class="card-contacts">
-        <li>
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-          <a href="felipe.eduardo@estudante.ifro.edu.br">felipe.eduardo@estudante.ifro.edu.br</a>
-        </li>
-      </ul>
-      <a class="btn-contact" href="mailto:felipe.eduardo@estudante.ifro.edu.br">Enviar mensagem</a>
-    </article>
+    <div class="section-header">
+      <h2>Nossos Especialistas</h2>
 
-    <!-- Card 3 -->
-    <article class="card">
-      <img class="card-avatar" src="Guilherme.jpg" alt="Guilherme" />
-      <p class="card-name">Guilherme</p>
-      <p class="card-role">Back End Developer</p>
-      <ul class="card-contacts">
-        <li>
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-          <a href="guilhermesperfeldvorgnes@gmail.com">guilhermesperfeldvorgnes@gmail.com</a>
-        </li>
-      </ul>
-      <a class="btn-contact" href="mailto:guilhermesperfeldvorgnes@gmail.com">Enviar mensagem</a>
-    </article>
+      <p>
+        Disponíveis de segunda a sexta, das 9h às 18h
+      </p>
 
-    <!-- Card 4 -->
-    <article class="card">
-      <img class="card-avatar" src="Luan.jpg" alt="Luan" />
-      <p class="card-name">Luan</p>
-      <p class="card-role">Back End & MySQL Developer</p>
-      <ul class="card-contacts">
-        <li>
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-          <a href="jesus.l@estudante.ifro.edu.br">jesus.l@estudante.ifro.edu.br</a>
-        </li>
-      </ul>
-      <a class="btn-contact" href="mailto:jesus.l@estudante.ifro.edu.br">Enviar mensagem</a>
-    </article>
+      <div class="accent-line"></div>
+    </div>
 
-    <!-- Card 5 -->
-    <article class="card">
-      <img class="card-avatar" src="Larissa.jpg" alt="Larissa" />
-      <p class="card-name">Larissa</p>
-      <p class="card-role">Full Stack Developer</p>
-      <ul class="card-contacts">
-        <li>
-          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
-          <a href="larissa.sbaraini@estudante.ifro.edu.br">larissa.sbaraini@estudante.ifro.edu.br</a>
-        </li>
-      </ul>
-      <a class="btn-contact" href="mailto:larissa.sbaraini@estudante.ifro.edu.br">Enviar mensagem</a>
-    </article>
+    <div class="cards-grid">
 
-  </div>
-</main>
+      <!-- VINICIUS -->
+      <article class="card">
 
-<footer>
+        <img
+          class="card-avatar"
+          src="Vinicius.jpeg"
+          alt="Vinicius"
+        />
 
-</footer>
+        <p class="card-name">
+          Vinicius
+        </p>
+
+        <p class="card-role">
+          Front End Developer
+        </p>
+
+        <ul class="card-contacts">
+          <li>
+
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+
+            <a href="mailto:vinicius.costa@estudante.ifro.edu.br">
+              vinicius.costa@estudante.ifro.edu.br
+            </a>
+
+          </li>
+        </ul>
+
+        <a
+          class="btn-contact"
+          href="mailto:vinicius.costa@estudante.ifro.edu.br"
+        >
+          Enviar mensagem
+        </a>
+
+      </article>
+
+
+      <!-- GUILHERME -->
+      <article class="card">
+
+        <img
+          class="card-avatar"
+          src="Guilherme.jpg"
+          alt="Guilherme"
+        />
+
+        <p class="card-name">
+          Guilherme
+        </p>
+
+        <p class="card-role">
+          Back End Developer
+        </p>
+
+        <ul class="card-contacts">
+          <li>
+
+            <span class="icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+
+            <a href="mailto:guilhermesperfeldvorgnes@gmail.com">
+              guilhermesperfeldvorgnes@gmail.com
+            </a>
+
+          </li>
+        </ul>
+
+        <a
+          class="btn-contact"
+          href="mailto:guilhermesperfeldvorgnes@gmail.com"
+        >
+          Enviar mensagem
+        </a>
+
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer>
+  </footer>
 
 </body>
 </html>
