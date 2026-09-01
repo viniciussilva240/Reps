@@ -3,335 +3,773 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fale Conosco</title>
+
+  <title>Fale Conosco | Nossa Equipe</title>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
 
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+   ```css
+/* =========================
+   RESET
+========================= */
 
-    :root {
-      --pink: #bf0166;
-      --pink-light: #f5e6ef;
-      --pink-mid: #e8b3cf;
-      --white: #ffffff;
-      --gray: #6b7280;
-      --dark: #1a1a1a;
-    }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--dark);
-      min-height: 100vh;
-    }
+:root {
+  --primary: #166534;
+  --primary-dark: #14532d;
+  --primary-light: #ecfdf5;
+  --primary-soft: #d1fae5;
 
-    /* HERO */
-    .hero {
-      background: var(--pink);
-      padding: 80px 2rem 100px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+  --white: #ffffff;
+  --background: #fafafa;
 
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      right: 0;
-      height: 60px;
-      background: var(--white);
-      clip-path: ellipse(60% 100% at 50% 100%);
-    }
+  --dark: #171717;
+  --gray-dark: #525252;
+  --gray: #737373;
+  --border: #e5e5e5;
 
-    .hero-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 1rem;
-    }
+  --shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 25px 60px rgba(0, 0, 0, 0.12);
+}
 
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      color: var(--white);
-      line-height: 1.15;
-      max-width: 640px;
-      margin: 0 auto 1rem;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .hero p {
-      color: rgba(255,255,255,0.8);
-      font-size: 1.05rem;
-      max-width: 480px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--background);
+  color: var(--dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
 
-    /* SECTION */
-    .section {
-      padding: 80px 2rem 100px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
+a {
+  color: inherit;
+}
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
 
-    .section-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      color: var(--dark);
-      margin-bottom: 0.5rem;
-    }
+/* =========================
+   HERO
+========================= */
 
-    .section-header p {
-      color: var(--gray);
-      font-size: 0.95rem;
-    }
+.hero {
+  position: relative;
+  overflow: hidden;
 
-    .accent-line {
-      width: 48px;
-      height: 3px;
-      background: var(--pink);
-      margin: 1rem auto 0;
-      border-radius: 2px;
-    }
+  padding: 105px 24px 135px;
 
-    /* GRID */
-    .cards-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      justify-content: center;
-    }
+  text-align: center;
 
-    /* CARD */
-    .card {
-      background: var(--white);
-      border: 1.5px solid #f0e0ea;
-      border-radius: 20px;
-      width: 280px;
-      padding: 36px 24px 28px;
-      text-align: center;
-      box-shadow: 0 4px 24px rgba(191,1,102,0.06);
-      transition:
-        transform 0.25s,
-        box-shadow 0.25s,
-        border-color 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(255, 255, 255, 0.06),
+      transparent 28%
+    ),
+    linear-gradient(
+      135deg,
+      #064e3b 0%,
+      #166534 50%,
+      #15803d 100%
+    );
+}
 
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--pink);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
 
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 40px rgba(191,1,102,0.14);
-      border-color: var(--pink-mid);
-    }
+/* Formas decorativas */
 
-    .card:hover::before {
-      transform: scaleX(1);
-    }
+.hero::before {
+  content: "";
 
-    .card-avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--pink-light);
-      margin: 0 auto 16px;
-      display: block;
-      background: var(--pink-light);
-      transition: border-color 0.25s;
-    }
+  position: absolute;
 
-    .card:hover .card-avatar {
-      border-color: var(--pink-mid);
-    }
+  width: 420px;
+  height: 420px;
 
-    .card-name {
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--dark);
-      margin-bottom: 4px;
-    }
+  border-radius: 50%;
 
-    .card-role {
-      font-size: 0.78rem;
-      color: var(--pink);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 20px;
-    }
+  border: 1px solid rgba(255, 255, 255, 0.1);
 
-    .card-contacts {
-      list-style: none;
-    }
+  top: -250px;
+  left: -120px;
+}
 
-    .card-contacts li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--gray);
-      margin-bottom: 10px;
-      text-align: left;
-    }
+.hero::after {
+  content: "";
 
-    .card-contacts a {
-      color: var(--gray);
-      text-decoration: none;
-      transition: color 0.2s;
-      word-break: break-all;
-    }
+  position: absolute;
 
-    .card-contacts a:hover {
-      color: var(--pink);
-    }
+  width: 500px;
+  height: 500px;
 
-    .icon {
-      width: 28px;
-      height: 28px;
-      background: var(--pink-light);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+  border-radius: 50%;
 
-    .icon svg {
-      width: 14px;
-      height: 14px;
-      fill: var(--pink);
-    }
+  border: 1px solid rgba(255, 255, 255, 0.09);
 
-    .btn-contact {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 9px 22px;
-      background: var(--pink);
-      color: var(--white);
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-radius: 40px;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: background 0.2s, transform 0.15s;
-    }
+  bottom: -370px;
+  right: -150px;
+}
 
-    .btn-contact:hover {
-      background: #9e0055;
-      transform: scale(1.04);
-    }
+.hero-content {
+  position: relative;
+  z-index: 2;
 
-    /* FOOTER */
-    footer {
-      background: var(--dark);
-      color: rgba(255,255,255,0.5);
-      text-align: center;
-      font-size: 0.8rem;
-      padding: 28px 2rem;
-    }
+  max-width: 720px;
+  margin: 0 auto;
+}
 
-    footer span {
-      color: var(--pink);
-    }
 
-    /* MOBILE */
-    @media (max-width: 600px) {
-      .cards-grid {
-        flex-direction: column;
-        align-items: center;
-      }
+/* =========================
+   HERO LABEL
+========================= */
 
-      .card {
-        width: 100%;
-        max-width: 320px;
-      }
-    }
+.hero-label {
+  display: inline-flex;
+
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 22px;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-label::before,
+.hero-label::after {
+  content: "";
+
+  width: 22px;
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.5);
+}
+
+
+/* =========================
+   HERO TITLE
+========================= */
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(2.7rem, 7vw, 4.8rem);
+
+  line-height: 1.05;
+
+  letter-spacing: -0.035em;
+
+  color: var(--white);
+
+  margin-bottom: 22px;
+}
+
+.hero p {
+  max-width: 560px;
+
+  margin: 0 auto;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 1rem;
+
+  line-height: 1.8;
+}
+
+
+/* =========================
+   HERO CURVE
+========================= */
+
+.hero-bottom {
+  position: absolute;
+
+  z-index: 3;
+
+  bottom: -1px;
+  left: -5%;
+
+  width: 110%;
+  height: 75px;
+
+  background: var(--background);
+
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+
+.section {
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  padding: 30px 24px 100px;
+}
+
+.section-header {
+  text-align: center;
+
+  margin-bottom: 55px;
+}
+
+.section-header h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+
+  letter-spacing: -0.02em;
+
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--gray);
+
+  font-size: 0.92rem;
+}
+
+
+/* =========================
+   ACCENT LINE
+========================= */
+
+.accent-line {
+  position: relative;
+
+  width: 50px;
+  height: 3px;
+
+  margin: 18px auto 0;
+
+  background: var(--primary);
+
+  border-radius: 20px;
+}
+
+.accent-line::before,
+.accent-line::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  transform: translateY(-50%);
+
+  background: var(--primary);
+
+  border-radius: 50%;
+}
+
+.accent-line::before {
+  left: -11px;
+}
+
+.accent-line::after {
+  right: -11px;
+}
+
+
+/* =========================
+   GRID
+========================= */
+
+.cards-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+
+  align-items: stretch;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 34px 28px 30px;
+
+  min-height: 390px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: 24px;
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* Barra superior */
+
+.card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    var(--primary-dark),
+    var(--primary),
+    #22c55e
+  );
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-9px);
+
+  border-color: var(--primary-soft);
+
+  box-shadow: var(--shadow-hover);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* =========================
+   AVATAR
+========================= */
+
+.avatar-wrapper {
+  position: relative;
+
+  margin-bottom: 19px;
+}
+
+.card-avatar {
+  width: 96px;
+  height: 96px;
+
+  display: block;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  border: 4px solid var(--white);
+
+  outline: 2px solid var(--primary-soft);
+
+  background: var(--primary-light);
+
+  transition:
+    transform 0.35s ease,
+    outline-color 0.35s ease;
+}
+
+.card:hover .card-avatar {
+  transform: scale(1.05);
+
+  outline-color: var(--primary);
+}
+
+
+/* Indicador online */
+
+.status {
+  position: absolute;
+
+  width: 14px;
+  height: 14px;
+
+  right: 3px;
+  bottom: 5px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  border: 3px solid var(--white);
+}
+
+
+/* =========================
+   NAME
+========================= */
+
+.card-name {
+  font-size: 1.1rem;
+
+  font-weight: 700;
+
+  margin-bottom: 24px;
+
+  color: var(--dark);
+}
+
+
+/* =========================
+   CONTACTS
+========================= */
+
+.card-contacts {
+  width: 100%;
+
+  list-style: none;
+
+  margin-bottom: 10px;
+}
+
+.card-contacts li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  font-size: 0.78rem;
+
+  color: var(--gray-dark);
+
+  line-height: 1.4;
+
+  margin-bottom: 12px;
+}
+
+.card-contacts a {
+  color: var(--gray-dark);
+
+  text-decoration: none;
+
+  word-break: break-word;
+
+  transition: color 0.2s ease;
+}
+
+.card-contacts a:hover {
+  color: var(--primary);
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: var(--primary-light);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card:hover .icon {
+  background: var(--primary-soft);
+
+  transform: scale(1.05);
+}
+
+.icon svg {
+  width: 15px;
+  height: 15px;
+
+  fill: var(--primary);
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn-contact {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: auto;
+
+  padding: 12px 20px;
+
+  border-radius: 12px;
+
+  background: var(--primary);
+
+  color: var(--white);
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  letter-spacing: 0.02em;
+
+  box-shadow: 0 7px 20px rgba(22, 101, 52, 0.18);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-contact:hover {
+  background: var(--primary-dark);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 25px rgba(22, 101, 52, 0.25);
+}
+
+.btn-contact:active {
+  transform: translateY(0);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  position: relative;
+
+  padding: 30px 24px;
+
+  text-align: center;
+
+  background: var(--dark);
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 0.78rem;
+}
+
+footer span {
+  color: #22c55e;
+
+  font-weight: 600;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 80px 20px 120px;
+  }
+
+  .hero h1 {
+    font-size: 2.65rem;
+  }
+
+  .hero p {
+    font-size: 0.92rem;
+  }
+
+  .section {
+    padding: 25px 18px 70px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 360px;
+
+    margin: 0 auto;
+  }
+
+  .card {
+    min-height: 370px;
+  }
+
+}
+
+
+/* =========================
+   REDUZIR ANIMAÇÕES
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+}
+```
+
   </style>
 </head>
 
 <body>
 
+  <!-- =========================
+       HERO
+  ========================= -->
+
   <section class="hero">
-    <span class="hero-label">Nossa Equipe</span>
 
-    <h1>Fale com quem pode ajudar</h1>
+    <div class="hero-content">
 
-    <p>
-      Cada membro da nossa equipe é especialista em sua área.
-      Escolha o contato certo e receba atenção personalizada.
-    </p>
+      <span class="hero-label">
+        Nossa equipe
+      </span>
+
+      <h1>
+        Fale com quem pode ajudar
+      </h1>
+
+      <p>
+        Estamos prontos para ouvir você. Escolha um de nossos
+        especialistas e entre em contato de forma rápida e direta.
+      </p>
+
+    </div>
+
+    <div class="hero-bottom"></div>
+
   </section>
+
+
+  <!-- =========================
+       CONTATOS
+  ========================= -->
 
   <main class="section">
 
     <div class="section-header">
-      <h2>Nossos Especialistas</h2>
+
+      <h2>
+        Nossos contatos
+      </h2>
 
       <p>
         Disponíveis de segunda a sexta, das 9h às 18h
       </p>
 
       <div class="accent-line"></div>
+
     </div>
+
 
     <div class="cards-grid">
 
+
       <!-- VINICIUS -->
+
       <article class="card">
 
-        <img
-          class="card-avatar"
-          src="Vinicius.jpeg"
-          alt="Vinicius"
-        />
+        <div class="avatar-wrapper">
+
+          <img
+            class="card-avatar"
+            src="Vinicius.jpeg"
+            alt="Foto de Vinicius"
+          />
+
+          <span class="status"></span>
+
+        </div>
 
         <p class="card-name">
           Vinicius
         </p>
 
-        <p class="card-role">
-          Front End Developer
-        </p>
-
         <ul class="card-contacts">
+
           <li>
 
             <span class="icon">
+
               <svg viewBox="0 0 24 24">
                 <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
+
             </span>
 
             <a href="mailto:vinicius.costa@estudante.ifro.edu.br">
@@ -339,6 +777,7 @@
             </a>
 
           </li>
+
         </ul>
 
         <a
@@ -352,29 +791,35 @@
 
 
       <!-- GUILHERME -->
+
       <article class="card">
 
-        <img
-          class="card-avatar"
-          src="Guilherme.jpg"
-          alt="Guilherme"
-        />
+        <div class="avatar-wrapper">
+
+          <img
+            class="card-avatar"
+            src="Guilherme.jpg"
+            alt="Foto de Guilherme"
+          />
+
+          <span class="status"></span>
+
+        </div>
 
         <p class="card-name">
           Guilherme
         </p>
 
-        <p class="card-role">
-          Back End Developer
-        </p>
-
         <ul class="card-contacts">
+
           <li>
 
             <span class="icon">
+
               <svg viewBox="0 0 24 24">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9-2 2-2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
+
             </span>
 
             <a href="mailto:guilhermesperfeldvorgnes@gmail.com">
@@ -382,6 +827,7 @@
             </a>
 
           </li>
+
         </ul>
 
         <a
@@ -393,30 +839,37 @@
 
       </article>
 
-       <!-- steven -->
+
+      <!-- STEVEN -->
+
       <article class="card">
 
-        <img
-          class="card-avatar"
-          src="steven.jpg"
-          alt="steven"
-        />
+        <div class="avatar-wrapper">
+
+          <img
+            class="card-avatar"
+            src="steven.jpg"
+            alt="Foto de Steven"
+          />
+
+          <span class="status"></span>
+
+        </div>
 
         <p class="card-name">
-          Vinicius
-        </p>
-
-        <p class="card-role">
-   
+          Steven
         </p>
 
         <ul class="card-contacts">
+
           <li>
 
             <span class="icon">
+
               <svg viewBox="0 0 24 24">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9-2 2-2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
               </svg>
+
             </span>
 
             <a href="mailto:steven.melos@estudante.ifro.edu.br">
@@ -424,6 +877,7 @@
             </a>
 
           </li>
+
         </ul>
 
         <a
@@ -439,7 +893,15 @@
 
   </main>
 
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
   <footer>
+
+   
+
   </footer>
 
 </body>
